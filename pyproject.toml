@@ -1,0 +1,23 @@
+[project]
+name = "iflow-mcp_heroku-mcp-code-exec-python"
+version = "0.1.0"
+description = "Heroku MCP Server for Python Code Execution - enables secure Python code execution with optional pip dependencies"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "mcp[client,server]==1.26.0",
+    "fastapi==0.128.0",
+    "uvicorn==0.40.0",
+    "python-dotenv==1.2.1",
+    "mando==0.8.2",
+]
+
+[project.scripts]
+mcp-server = "src.stdio_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

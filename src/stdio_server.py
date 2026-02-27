@@ -12,7 +12,8 @@ from src.set_up_tools import set_up_tools_server
 
 mcp_server = set_up_tools_server()
 
-if __name__ == "__main__":
+def main():
+    """Entry point for the MCP server in STDIO mode."""
     try:
         mcp_server.run(transport="stdio")
     except asyncio.CancelledError:
@@ -20,3 +21,6 @@ if __name__ == "__main__":
     except Exception:
         logging.error("Unexpected error in STDIO transport:")
         traceback.print_exc()
+
+if __name__ == "__main__":
+    main()
